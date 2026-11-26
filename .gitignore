@@ -1,2 +1,5 @@
 coverage.out
-docs/book/
+
+/.demo-bin/
+/docs/assets/.*.gif.*.tmp
+/docs/book/
