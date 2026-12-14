@@ -281,7 +281,7 @@ Use `style.DefaultElapsedGradient()` to get the default green → yellow → red
 
 The `DurationGradientMode` field controls transition style - see [Gradient Mode](#gradient-mode) below.
 
-Override the gradient max, stops, or transition mode for a single `Duration` field, regardless of the logger's `FieldFormats`/`style.Config` settings, using options from the `duration` package:
+Override the gradient max, stops, transition mode, or direction for a single `Duration` field, regardless of the logger's `FieldFormats`/`style.Config` settings, using options from the `duration` package:
 
 ```go
 import "github.com/gechr/clog/field/duration"
@@ -293,6 +293,14 @@ clog.Info().
   Duration("latency", d).                                                 // uses the 20s default
   Duration("timeout_check", d2, duration.WithGradientMax(1*time.Second)). // this field maxes out at 1s
   Msg("request handled")
+```
+
+`duration.WithReverseGradient()` flips the gradient for one field, so it runs red → yellow → green with the default stops. Combine it with a field-level max to show progress towards a threshold:
+
+```go
+clog.Info().
+  Duration("uptime", uptime, duration.WithGradientMax(warmup), duration.WithReverseGradient()). // red when just started, green once warmed up
+  Msg("service warming up")
 ```
 
 ## Elapsed Gradient

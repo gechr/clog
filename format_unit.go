@@ -96,8 +96,8 @@ func renderGradient(s string, t float64, stops []style.ColorStop, mode style.Gra
 // styleDurationGradient colors the entire duration string based on value/max.
 // Returns "" when the gradient is inactive (no stops, zero max, or wrong type).
 // A field-level override set via [duration.WithGradientMax], [duration.WithGradient],
-// or [duration.WithGradientMode] takes precedence over the logger defaults
-// passed in via gradientMax and styles.
+// [duration.WithGradientMode], or [duration.WithReverseGradient] takes
+// precedence over the logger defaults passed in via gradientMax and styles.
 func styleDurationGradient(
 	s string,
 	originalValue any,
@@ -115,19 +115,21 @@ func styleDurationGradient(
 		df.Gradient,
 		df.GradientMode,
 	)
-	return styleValueGradient(s, stops, mode, df.Value, gradientMax, df.GradientMax)
+	return styleValueGradient(s, stops, mode, df.Value, gradientMax, df.GradientMax, df.Reverse)
 }
 
 // styleValueGradient colors s by interpolating stops at value/max, shared by
 // the duration and elapsed gradients. A field-level max override takes
-// precedence over the logger default. Returns "" when the gradient is
-// inactive (no stops or non-positive max).
+// precedence over the logger default. When reverse is true the gradient
+// position is flipped (1-t), so max maps to the first stop. Returns "" when
+// the gradient is inactive (no stops or non-positive max).
 func styleValueGradient(
 	s string,
 	stops []style.ColorStop,
 	mode style.GradientMode,
 	value, gradientMax time.Duration,
 	gmOverride *time.Duration,
+	reverse bool,
 ) string {
 	if len(stops) == 0 {
 		return ""
@@ -142,6 +144,9 @@ func styleValueGradient(
 	}
 
 	t := xmath.Clamp01(float64(value) / float64(gm))
+	if reverse {
+		t = 1 - t
+	}
 	return renderGradient(s, t, stops, mode)
 }
 
@@ -200,7 +205,7 @@ func styleElapsedGradient(
 		ef.Gradient,
 		ef.GradientMode,
 	)
-	return styleValueGradient(s, stops, mode, ef.Value, gradientMax, ef.GradientMax)
+	return styleValueGradient(s, stops, mode, ef.Value, gradientMax, ef.GradientMax, false)
 }
 
 // styleDeadline renders a countdown string. When the deadline gradient is

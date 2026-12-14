@@ -45,6 +45,18 @@ func WithGradientMode(mode style.GradientMode) Option {
 	}
 }
 
+// WithReverseGradient returns an [Option] that flips the gradient direction
+// for this field, so 0 renders in the last stop's color and the gradient
+// max in the first. With the default stops a duration runs red to green,
+// suitable for progress towards a threshold where reaching it is good.
+//
+//	clog.Info().Duration("uptime", uptime, duration.WithGradientMax(warmup), duration.WithReverseGradient())
+func WithReverseGradient() Option {
+	return func(d *Duration) {
+		d.Reverse = true
+	}
+}
+
 // WithMinimum returns an [Option] that overrides the logger's duration
 // minimum threshold for this field - the field is hidden entirely when its
 // value falls below minimum.

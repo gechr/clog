@@ -71,8 +71,9 @@ type DeadlineField struct {
 // Minimum overrides the logger's [FieldFormats.DurationMinimum] threshold and
 // Round the logger's scale-resolved rounding granularity for this field
 // when non-nil. Scale overrides the logger's duration scale when non-nil.
-// OmitOnDone removes the field from fx.Builder done
-// rows while leaving the live animation field visible.
+// Reverse flips the gradient direction for this field. OmitOnDone removes
+// the field from fx.Builder done rows while leaving the live animation field
+// visible.
 type DurationField struct {
 	Value        time.Duration
 	GradientMax  *time.Duration
@@ -81,6 +82,7 @@ type DurationField struct {
 	Minimum      *time.Duration
 	Round        *time.Duration
 	Scale        TimeScale
+	Reverse      bool
 	OmitOnDone   bool
 }
 

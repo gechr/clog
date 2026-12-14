@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"charm.land/lipgloss/v2"
+	"github.com/gechr/clog/field/duration"
 	"github.com/gechr/clog/internal/core"
 	"github.com/gechr/clog/style"
 	"github.com/lucasb-eyer/go-colorful"
@@ -3554,4 +3555,69 @@ func TestStyleDeadlineGradient(t *testing.T) {
 			"values in different step regions should have different colors",
 		)
 	})
+}
+
+func TestStyleDurationGradientReverse(t *testing.T) {
+	styles := DefaultStyles()
+	gm := 10 * time.Second
+
+	tests := []struct {
+		name string
+		val  core.DurationField
+		s    string
+		want string
+	}{
+		{
+			name: "normal_at_zero",
+			val:  core.DurationField{Value: 0, GradientMax: &gm},
+			s:    "0s",
+			want: "\x1b[38;2;0;255;0m0s\x1b[m",
+		},
+		{
+			name: "reversed_at_zero",
+			val:  core.DurationField{Value: 0, GradientMax: &gm, Reverse: true},
+			s:    "0s",
+			want: "\x1b[38;2;255;0;0m0s\x1b[m",
+		},
+		{
+			name: "reversed_at_max",
+			val:  core.DurationField{Value: gm, GradientMax: &gm, Reverse: true},
+			s:    "10s",
+			want: "\x1b[38;2;0;255;0m10s\x1b[m",
+		},
+		{
+			name: "reversed_beyond_max",
+			val:  core.DurationField{Value: 2 * gm, GradientMax: &gm, Reverse: true},
+			s:    "20s",
+			want: "\x1b[38;2;0;255;0m20s\x1b[m",
+		},
+		{
+			name: "reversed_inactive_zero_max",
+			val:  core.DurationField{Value: 5 * time.Second, Reverse: true},
+			s:    "5s",
+			want: styles.FieldDuration.Number.Render("5") + styles.FieldDuration.Unit.Render("s"),
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, styleDuration(tt.s, tt.val, styles, 0))
+		})
+	}
+}
+
+func TestDurationReverseGradientField(t *testing.T) {
+	var buf bytes.Buffer
+	l := New(NewOutput(&buf, ColorAlways))
+	l.Info().
+		Duration("uptime", 10*time.Second,
+			duration.WithGradientMax(10*time.Second),
+			duration.WithReverseGradient(),
+		).
+		Send()
+
+	assert.Equal(
+		t,
+		"\x1b[1;32mINF\x1b[m ℹ️ \x1b[34muptime\x1b[m\x1b[2m=\x1b[m\x1b[38;2;0;255;0m10s\x1b[m\n",
+		buf.String(),
+	)
 }
