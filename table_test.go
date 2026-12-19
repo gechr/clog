@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/x/ansi"
 	"github.com/gechr/clog/style"
 	xansi "github.com/gechr/x/ansi"
 	"github.com/stretchr/testify/require"
@@ -197,7 +196,7 @@ func TestTableBorderColor(t *testing.T) {
 	}, nl)
 	table := NewLiveTable(nil, cfg)
 	require.Equal(t, want, table.snapshot(snapshot, true).full(5))
-	require.Equal(t, ansi.Strip(want), table.snapshot(snapshot, false).full(5))
+	require.Equal(t, xansi.Strip(want), table.snapshot(snapshot, false).full(5))
 }
 
 func TestTableBorderedUnicode(t *testing.T) {
@@ -427,7 +426,7 @@ func TestLiveTableCloseModes(t *testing.T) {
 				}
 				table.Close()
 				table.Close()
-				require.Equal(t, tc.final, ansi.Strip(buf.String()))
+				require.Equal(t, tc.final, xansi.Strip(buf.String()))
 			})
 		}
 	}

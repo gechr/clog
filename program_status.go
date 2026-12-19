@@ -1,29 +1,29 @@
 package clog
 
-import "github.com/charmbracelet/x/ansi"
+import xansi "github.com/gechr/x/ansi"
 
 // ProgramStatus describes a terminal program status report (OSC 7501).
 // Every report replaces the addressed record, so repeat App and Title on
 // each update. Progress is indeterminate unless HasProgress is true.
-type ProgramStatus = ansi.ProgramStatus
+type ProgramStatus = xansi.ProgramStatus
 
 // ProgramState describes a program's current activity.
-type ProgramState = ansi.ProgramState
+type ProgramState = xansi.ProgramState
 
 // ProgramStatusKind describes why a blocked program needs user input.
-type ProgramStatusKind = ansi.ProgramStatusKind
+type ProgramStatusKind = xansi.ProgramStatusKind
 
 const (
-	ProgramStateIdle    = ansi.ProgramStateIdle
-	ProgramStateWorking = ansi.ProgramStateWorking
-	ProgramStateDone    = ansi.ProgramStateDone
-	ProgramStateBlocked = ansi.ProgramStateBlocked
-	ProgramStateError   = ansi.ProgramStateError
-	ProgramStateClear   = ansi.ProgramStateClear
+	ProgramStateIdle    = xansi.ProgramStateIdle
+	ProgramStateWorking = xansi.ProgramStateWorking
+	ProgramStateDone    = xansi.ProgramStateDone
+	ProgramStateBlocked = xansi.ProgramStateBlocked
+	ProgramStateError   = xansi.ProgramStateError
+	ProgramStateClear   = xansi.ProgramStateClear
 
-	ProgramStatusKindPermission = ansi.ProgramStatusKindPermission
-	ProgramStatusKindQuestion   = ansi.ProgramStatusKindQuestion
-	ProgramStatusKindAuth       = ansi.ProgramStatusKindAuth
+	ProgramStatusKindPermission = xansi.ProgramStatusKindPermission
+	ProgramStatusKindQuestion   = xansi.ProgramStatusKindQuestion
+	ProgramStatusKindAuth       = xansi.ProgramStatusKindAuth
 )
 
 // SetProgramStatus reports status to the logger's terminal independently of
@@ -51,7 +51,7 @@ func (o *Output) SetProgramStatus(status ProgramStatus) {
 	if !o.isTTY {
 		return
 	}
-	if sequence := ansi.SetProgramStatus(status); sequence != "" {
+	if sequence := xansi.SetProgramStatus(status); sequence != "" {
 		o.LiveRegion().WriteControl(sequence)
 	}
 }

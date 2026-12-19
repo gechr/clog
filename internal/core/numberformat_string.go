@@ -18,9 +18,9 @@ const _NumberFormat_name = "plaingroupedcompact"
 var _NumberFormat_index = [...]uint8{0, 5, 12, 19}
 
 func (i NumberFormat) String() string {
-	idx := int(i) - 0
-	if i < 0 || idx >= len(_NumberFormat_index)-1 {
+	if i < 0 || i > 2 {
 		return "NumberFormat(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
+	idx := int64(i) - 0
 	return _NumberFormat_name[_NumberFormat_index[idx]:_NumberFormat_index[idx+1]]
 }

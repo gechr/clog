@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/x/ansi"
 	"github.com/gechr/clog/internal/core"
 	"github.com/gechr/clog/level"
+	xansi "github.com/gechr/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -1675,7 +1675,7 @@ func TestWrapHard(t *testing.T) {
 	assert.Equal(t, "abc repositories=[alpha bravo \ncharlie delta echo foxtrot gol\nf hotel]", got)
 
 	for l := range strings.SplitSeq(got, "\n") {
-		assert.LessOrEqual(t, ansi.StringWidth(l), 30)
+		assert.LessOrEqual(t, xansi.StringWidth(l), 30)
 	}
 }
 
@@ -1687,7 +1687,7 @@ func TestWrapSoft(t *testing.T) {
 	assert.Equal(t, "abc repositories=[alpha bravo\ncharlie delta echo foxtrot\ngolf hotel]", got)
 
 	for l := range strings.SplitSeq(got, "\n") {
-		assert.LessOrEqual(t, ansi.StringWidth(l), 30)
+		assert.LessOrEqual(t, xansi.StringWidth(l), 30)
 	}
 }
 

@@ -18,9 +18,9 @@ const _ColorMode_name = "autoalwaysnever"
 var _ColorMode_index = [...]uint8{0, 4, 10, 15}
 
 func (i ColorMode) String() string {
-	idx := int(i) - 0
-	if i < 0 || idx >= len(_ColorMode_index)-1 {
+	if i < 0 || i > 2 {
 		return "ColorMode(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
+	idx := int64(i) - 0
 	return _ColorMode_name[_ColorMode_index[idx]:_ColorMode_index[idx+1]]
 }

@@ -11,8 +11,8 @@ import (
 	"unicode"
 
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/x/ansi"
 	"github.com/gechr/clog/style"
+	xansi "github.com/gechr/x/ansi"
 )
 
 const (
@@ -218,7 +218,7 @@ func (t *LiveTable) snapshot(snapshot TableSnapshot, color bool) tableFrame {
 	}
 	for _, line := range cells {
 		for i, s := range line {
-			widths[i] = max(widths[i], ansi.StringWidth(s))
+			widths[i] = max(widths[i], xansi.StringWidth(s))
 		}
 	}
 	summary := tableTextLines(snapshot.Summary, cfg.SummaryStyle, color)
@@ -323,7 +323,7 @@ func (cfg TableConfig) renderRows(
 		var fields []string
 		for i, s := range line {
 			if sizes[i] > 0 {
-				fields = append(fields, s+strings.Repeat(" ", sizes[i]-ansi.StringWidth(s)))
+				fields = append(fields, s+strings.Repeat(" ", sizes[i]-xansi.StringWidth(s)))
 			}
 		}
 		rows = append(rows, strings.TrimRight(strings.Join(fields, separator), " "))
@@ -376,8 +376,8 @@ func (cfg TableConfig) borderedRows(
 		var row strings.Builder
 		row.WriteString(vertical)
 		for _, col := range columns {
-			value := ansi.Truncate(line[col], sizes[col], "…")
-			padding := sizes[col] - ansi.StringWidth(value)
+			value := xansi.Truncate(line[col], sizes[col], "…")
+			padding := sizes[col] - xansi.StringWidth(value)
 			before := 0
 			if cfg.Headers && i == 0 {
 				before = padding / 2 //nolint:mnd // center the header
@@ -393,7 +393,7 @@ func (cfg TableConfig) borderedRows(
 		}
 	}
 	rows = append(rows, border.Render("└"+strings.Join(rules, "┴")+"┘"))
-	return rows, ansi.StringWidth(top)
+	return rows, xansi.StringWidth(top)
 }
 
 func (cfg TableConfig) sectionPadding(override *TablePadding, blankAbove bool) TablePadding {
@@ -433,10 +433,10 @@ func (p TablePadding) render(lines []string, width int, align Align, alignWidth 
 			continue
 		}
 		if width > 0 {
-			line = ansi.Truncate(line, width, "…")
+			line = xansi.Truncate(line, width, "…")
 		}
 		b.WriteString(left)
-		space := max(0, alignWidth-ansi.StringWidth(line))
+		space := max(0, alignWidth-xansi.StringWidth(line))
 		switch align {
 		case AlignNone, AlignLeft:
 		case AlignRight:
@@ -472,5 +472,5 @@ func tableText(s string) string {
 			return ' '
 		}
 		return r
-	}, ansi.Strip(s))
+	}, xansi.Strip(s))
 }

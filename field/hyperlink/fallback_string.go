@@ -19,9 +19,9 @@ const _Fallback_name = "urlexpandedmarkdowntext"
 var _Fallback_index = [...]uint8{0, 3, 11, 19, 23}
 
 func (i Fallback) String() string {
-	idx := int(i) - 0
-	if i < 0 || idx >= len(_Fallback_index)-1 {
+	if i < 0 || i > 3 {
 		return "Fallback(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
+	idx := int64(i) - 0
 	return _Fallback_name[_Fallback_index[idx]:_Fallback_index[idx+1]]
 }
